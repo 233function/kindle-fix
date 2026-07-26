@@ -1,0 +1,4 @@
+fixed_mobi/
+**/__pycache__/
+*.pyc
+转换日志.txt
