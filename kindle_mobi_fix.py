@@ -125,12 +125,28 @@ def gather_input_files(input_dir):
 
 
 def get_silent_python_executable():
-    base = Path(getattr(sys, "_base_executable", sys.executable))
-    if base.name.lower() == "python.exe":
-        pythonw = base.with_name("pythonw.exe")
-        if pythonw.exists():
-            return str(pythonw)
-    return str(base)
+    system_py = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "py.exe"
+    if system_py.exists():
+        return str(system_py)
+
+    candidates = []
+    for name in ("pythonw.exe", "python.exe", "py.exe"):
+        found = shutil.which(name)
+        if found:
+            candidates.append(found)
+
+    for candidate in candidates:
+        lowered = candidate.lower()
+        if "windowsapps" not in lowered:
+            return candidate
+
+    for candidate in candidates:
+        if candidate:
+            return candidate
+
+    if getattr(sys, "frozen", False):
+        raise FileNotFoundError("未找到可用的外部 Python 解释器，请安装 Python 或确保 py/python/pythonw 在 PATH 中")
+    return sys.executable
 
 
 def get_hidden_creationflags():
@@ -172,6 +188,7 @@ def process_file(source_file, input_root, output_root, log_file):
             env['VECLIB_MAXIMUM_THREADS'] = '1'
 
             cmd = [get_silent_python_executable(), str(KINDLEUNPACK_SCRIPT), "-s", "-i", str(source_path), tmpdir]
+            log(f"调试：调用 KindleUnpack 命令 = {' '.join(cmd)}", log_file)
             unpack_result = subprocess.run(
                 cmd,
                 env=env,
