@@ -260,7 +260,15 @@ def process_file(source_file, input_root, output_root, log_file):
             return True
 
     except Exception as e:
-        log(f"✗ 失败：{relative_path} → {e}", log_file)
+        try:
+            if not overwrite_source:
+                target_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source_path, target_path)
+                log(f"✗ 失败：{relative_path} → {e}，已复制原文件到输出目录", log_file)
+            else:
+                log(f"✗ 失败：{relative_path} → {e}，覆盖模式下保留原文件", log_file)
+        except Exception as copy_error:
+            log(f"✗ 失败：{relative_path} → {e}，且复制原文件失败：{copy_error}", log_file)
         return False
 
 
