@@ -1,4 +1,4 @@
-('C:\\Users\\zhang\\Desktop\\test\\build\\kindle_mobi_fix\\PYZ-00.pyz',
+('C:\\Users\\zhang\\Desktop\\kindle-fix\\build\\kindle_mobi_fix_portable\\PYZ-00.pyz',
  [('_compat_pickle',
    'C:\\Users\\zhang\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\_compat_pickle.py',
    'PYMODULE'),

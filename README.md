@@ -51,7 +51,13 @@ py -3 .\kindle_mobi_fix.py F:\COMIC\幸運女神(愛藏版) C:\Users\zhang\Deskt
 build_kindle_mobi_fix.bat
 ```
 
-打包后输出到 `dist\kindle_mobi_fix.exe`。
+如果你想手动在命令行里执行，也可以在项目根目录运行：
+
+```powershell
+.\build_kindle_mobi_fix.bat
+```
+
+脚本会调用 `PyInstaller` 重新生成可执行文件，打包后输出到 `dist\kindle_mobi_fix.exe`。
 
 ## 国内镜像安装
 
